@@ -38,3 +38,10 @@
    ```bash
    git clone [https://github.com/AngelNavaDev/purge-win.git](https://github.com/AngelNavaDev/purge-win.git)
    cd purge-win
+
+## Sugerencias, Reporte de Errores y Contacto
+
+¿Tienes alguna idea para mejorar **Purge**, encontraste algún comportamiento inesperado o quieres solicitar una nueva función para la v1.1?
+
+* **Correo directo:** [legacytechsolutions@pm.me](mailto:legacytechsolutions@pm.me)
+* **Issues en GitHub:** Abre un ticket en la pestaña [Issues](https://github.com/AngelNavaDev/purge-win/issues) de este repositorio.
