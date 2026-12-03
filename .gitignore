@@ -1,0 +1,13 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.class
+build/
+dist/
+*.spec
+database/*.db
+database/*.sqlite3
+.vscode/
+.idea/
+Thumbs.db

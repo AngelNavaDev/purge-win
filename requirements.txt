@@ -1,0 +1,6 @@
+# Purge v1.0 — Minimal Native Desktop Dependencies
+# Python 3.11+ required
+
+pywebview>=5.0.0
+psutil>=5.9.0
+send2trash>=1.8.2
