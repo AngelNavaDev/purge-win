@@ -96,12 +96,57 @@ class AuditLogger:
 
                     CREATE INDEX IF NOT EXISTS idx_scan_history_timestamp
                         ON scan_history (timestamp DESC);
+
+                    CREATE TABLE IF NOT EXISTS app_size_cache (
+                        app_id TEXT PRIMARY KEY,
+                        size_bytes INTEGER NOT NULL DEFAULT 0,
+                        updated_at TEXT NOT NULL
+                    );
                     """
                 )
         except (OSError, sqlite3.Error) as exc:
             raise AuditLoggerError(
                 f"Failed to initialize audit database at '{self._db_path}': {exc}"
             ) from exc
+
+    def get_cached_app_sizes(self) -> dict[str, int]:
+        """Return cached `{app_id: size_bytes}` from SQLite."""
+        try:
+            with self._lock, self._connect() as conn:
+                rows = conn.execute(
+                    "SELECT app_id, size_bytes FROM app_size_cache WHERE size_bytes > 0"
+                ).fetchall()
+                return {str(row["app_id"]): int(row["size_bytes"]) for row in rows}
+        except sqlite3.Error as exc:
+            logger.debug("Failed to read app_size_cache: %s", exc)
+            return {}
+
+    def upsert_app_sizes(self, sizes: dict[str, int]) -> None:
+        """Persist resolved application disk sizes into SQLite cache."""
+        if not sizes:
+            return
+        now_iso = self._utc_now_iso()
+        rows = [
+            (str(app_id), int(size_bytes), now_iso)
+            for app_id, size_bytes in sizes.items()
+            if app_id and int(size_bytes) > 0
+        ]
+        if not rows:
+            return
+        try:
+            with self._lock, self._connect() as conn:
+                conn.executemany(
+                    """
+                    INSERT INTO app_size_cache (app_id, size_bytes, updated_at)
+                    VALUES (?, ?, ?)
+                    ON CONFLICT(app_id) DO UPDATE SET
+                        size_bytes = excluded.size_bytes,
+                        updated_at = excluded.updated_at
+                    """,
+                    rows,
+                )
+        except sqlite3.Error as exc:
+            logger.debug("Failed to update app_size_cache: %s", exc)
 
     @staticmethod
     def _utc_now_iso() -> str:

@@ -1,0 +1,238 @@
+{
+  "version": "1.0.0",
+  "default_category": "General / Otros",
+  "critical_category": "Sistema y Runtimes Críticos",
+  "categories": [
+    {
+      "name": "Sistema y Runtimes Críticos",
+      "keywords": [
+        "microsoft windows desktop runtime",
+        "microsoft .net",
+        ".net runtime",
+        ".net framework",
+        ".net sdk",
+        "visual c++",
+        "microsoft.ui.xaml",
+        "vclibs",
+        "microsoft.net.native",
+        "directx",
+        "webview2",
+        "gameinput",
+        "physx",
+        "openal",
+        "vulkan run time",
+        "windows driver package",
+        "windows sdk",
+        "windows software development kit",
+        "windows subsystem for linux",
+        "update health tools",
+        "pc health check",
+        "nvidia",
+        "intel(r)",
+        "amd ",
+        "amd chipset",
+        "realtek",
+        "qualcomm atheros",
+        "broadcom"
+      ],
+      "publishers": [
+        "microsoft windows",
+        "microsoft windows operating system",
+        "windows (r) win 7 ddk provider"
+      ],
+      "path_keywords": [
+        "\\windows\\",
+        "\\windowsapps\\",
+        "\\edgewebview\\"
+      ]
+    },
+    {
+      "name": "Edición y Multimedia",
+      "keywords": [
+        "adobe",
+        "photoshop",
+        "premiere",
+        "illustrator",
+        "after effects",
+        "lightroom",
+        "capcut",
+        "fl studio",
+        "audacity",
+        "obs studio",
+        "obs ",
+        "vlc",
+        "blender",
+        "davinci",
+        "gimp",
+        "kdenlive",
+        "spotify",
+        "handbrake",
+        "ffmpeg",
+        "reaper",
+        "asio4all"
+      ],
+      "publishers": [
+        "adobe",
+        "image-line",
+        "videolan",
+        "blackmagic design",
+        "spotify"
+      ],
+      "path_keywords": [
+        "\\adobe\\",
+        "\\obs-studio\\",
+        "\\fl studio"
+      ]
+    },
+    {
+      "name": "Juegos y Gaming",
+      "keywords": [
+        "steam",
+        "epic games",
+        "riot",
+        "valorant",
+        "league of legends",
+        "rockstar",
+        "ea app",
+        "electronic arts",
+        "ubisoft",
+        "xbox",
+        "manhunt",
+        "gta",
+        "grand theft auto",
+        "gamehub",
+        "xemu",
+        "battle.net",
+        "gog galaxy",
+        "minecraft",
+        "roblox",
+        "retroarch"
+      ],
+      "publishers": [
+        "valve",
+        "epic games",
+        "riot games",
+        "rockstar games",
+        "electronic arts",
+        "ubisoft"
+      ],
+      "path_keywords": [
+        "\\steamapps\\",
+        "\\steam\\",
+        "\\epic games\\",
+        "\\riot games\\",
+        "\\rockstar games\\"
+      ]
+    },
+    {
+      "name": "Desarrollo y Datos",
+      "keywords": [
+        "python",
+        "visual studio code",
+        "vs code",
+        "visual studio",
+        "git",
+        "node.js",
+        "nodejs",
+        "mysql",
+        "postgresql",
+        "docker",
+        "jetbrains",
+        "pycharm",
+        "intellij",
+        "webstorm",
+        "jdk",
+        "java",
+        "netbeans",
+        "postman",
+        "msys2",
+        "supabase",
+        "anaconda",
+        "miniconda",
+        "sqlite",
+        "dbeaver",
+        "mongodb"
+      ],
+      "publishers": [
+        "python software foundation",
+        "jetbrains",
+        "docker",
+        "oracle",
+        "openjs foundation",
+        "apache"
+      ],
+      "path_keywords": [
+        "\\python",
+        "\\microsoft vs code\\",
+        "\\jetbrains\\",
+        "\\msys64\\",
+        "\\nodejs\\"
+      ]
+    },
+    {
+      "name": "Navegadores y Social",
+      "keywords": [
+        "google chrome",
+        "chrome",
+        "brave",
+        "firefox",
+        "mozilla",
+        "opera",
+        "discord",
+        "whatsapp",
+        "telegram",
+        "zoom",
+        "microsoft teams",
+        "teams",
+        "slack",
+        "microsoft edge"
+      ],
+      "publishers": [
+        "google",
+        "brave software",
+        "mozilla",
+        "opera software",
+        "discord",
+        "telegram",
+        "zoom"
+      ],
+      "path_keywords": [
+        "\\google\\chrome\\",
+        "\\bravesoftware\\",
+        "\\mozilla firefox\\",
+        "\\discord\\"
+      ]
+    },
+    {
+      "name": "Productividad y Ofimática",
+      "keywords": [
+        "microsoft office",
+        "microsoft 365",
+        "word",
+        "excel",
+        "powerpoint",
+        "onenote",
+        "outlook",
+        "notion",
+        "obsidian",
+        "acrobat",
+        "7-zip",
+        "winrar",
+        "libreoffice",
+        "foxit",
+        "notepad++"
+      ],
+      "publishers": [
+        "notion",
+        "obsidian",
+        "igor pavlov",
+        "win.rar"
+      ],
+      "path_keywords": [
+        "\\7-zip\\",
+        "\\winrar\\",
+        "\\microsoft office\\"
+      ]
+    }
+  ]
+}

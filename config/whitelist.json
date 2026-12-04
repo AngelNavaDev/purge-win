@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Purge fail-safe protection rules for critical Windows components, runtimes, drivers, and system directories.",
   "protected_exact_names": [
     "Microsoft Edge WebView2 Runtime",
@@ -13,9 +13,17 @@
     "DirectX End-User Runtime"
   ],
   "protected_name_patterns": [
-    "^Microsoft Visual C\\+\\+\\s+\\d{4}(-\\d{4})?\\s+.*Redistributable",
-    "^Microsoft Visual C\\+\\+\\s+\\d{4}\\s+.*(Minimum|Additional)\\s+Runtime",
-    "^Microsoft \\.NET\\s+(Framework|Runtime|Core|ASP\\.NET|Windows Desktop)",
+    "^Microsoft Windows Desktop Runtime",
+    "^Microsoft \\.NET",
+    "^Microsoft Visual C\\+\\+",
+    "^Microsoft\\.UI\\.Xaml",
+    "^Microsoft\\.VCLibs",
+    "^Microsoft\\.NET\\.Native",
+    "^DirectX",
+    "^NVIDIA",
+    "^Intel\\(R\\)",
+    "^AMD\\b",
+    "^Realtek",
     "^Microsoft ASP\\.NET Core\\s+.*Shared Framework",
     "^Microsoft Windows\\s+(Communication|Workflow|Presentation)\\s+Foundation",
     "^Windows Driver Package\\s+-",
@@ -23,11 +31,6 @@
     "^Windows SDK",
     "^Windows Software Development Kit",
     "^Microsoft Edge WebView2",
-    "^NVIDIA\\s+(Graphics|HD Audio|USBC|FrameView|Display)\\s+Driver",
-    "^AMD\\s+(Chipset|Ryzen Master|PSP|GPIO|PCI|SMBus)\\s+Driver",
-    "^AMD Chipset Software",
-    "^Intel\\(R\\)\\s+(Management Engine|Chipset|Serial IO|Dynamic Tuning|PROSet|Wireless|Bluetooth|Graphics Driver)",
-    "^Realtek\\s+(High Definition|USB|PCIe|Ethernet|Audio|Wireless).*Driver",
     "^Qualcomm\\s+Atheros.*Driver",
     "^Broadcom.*Driver",
     "^Microsoft\\s+(Visual Studio\\s+Tools|SQL Server\\s+.*Native Client|ODBC Driver|OLE DB Driver)"

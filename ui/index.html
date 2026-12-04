@@ -21,7 +21,7 @@
           </div>
           <div class="brand-text">
             <h1>PURGE</h1>
-            <span>System &amp; Storage v1.0</span>
+            <span>System &amp; Storage v1.1</span>
           </div>
         </div>
 
@@ -131,14 +131,26 @@
               <div id="kpi-restore-date" class="kpi-value" style="font-size: 16px; margin-top: 12px;">Sin registro</div>
               <span id="kpi-os-label" class="kpi-sub">Windows</span>
             </article>
+
+            <article class="glass-card metric-card">
+              <div>
+                <span class="kpi-sub">Papelera de Reciclaje</span>
+                <div id="kpi-recycle-size" class="kpi-value gold">0 B</div>
+                <span id="kpi-recycle-count" class="kpi-sub">0 elementos retenidos</span>
+              </div>
+              <button id="btn-empty-recycle-bin" class="btn btn-danger btn-metric-action" type="button" disabled>
+                Liberar Espacio Definitivo (Vaciar Papelera)
+              </button>
+            </article>
           </div>
 
           <div class="grid-2">
             <article class="glass-card">
               <div class="card-header">
                 <div class="card-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="12" x2="2" y2="12"/>
+                    <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
                     <line x1="6" y1="16" x2="6.01" y2="16"/>
                     <line x1="10" y1="16" x2="10.01" y2="16"/>
                   </svg>
@@ -191,15 +203,35 @@
                   <input id="app-search-input" class="input" type="search" placeholder="Buscar aplicación o publicador...">
                 </div>
 
+                <div class="segmented-tabs" id="app-view-mode">
+                  <button class="pill-btn active" data-mode="grouped" type="button">Agrupado por Categoría</button>
+                  <button class="pill-btn" data-mode="flat" type="button">Lista Plana</button>
+                </div>
+
+                <select id="app-category-filter" class="select">
+                  <option value="ALL">Todas las categorías</option>
+                  <option value="Edición y Multimedia">Edición y Multimedia</option>
+                  <option value="Juegos y Gaming">Juegos y Gaming</option>
+                  <option value="Desarrollo y Datos">Desarrollo y Datos</option>
+                  <option value="Navegadores y Social">Navegadores y Social</option>
+                  <option value="Productividad y Ofimática">Productividad y Ofimática</option>
+                  <option value="General / Otros">General / Otros</option>
+                  <option value="Sistema y Runtimes Críticos">Sistema y Runtimes Críticos</option>
+                </select>
+
                 <div class="filter-pills" id="app-source-filters">
                   <button class="pill-btn active" data-filter="ALL" type="button">Todos</button>
                   <button class="pill-btn" data-filter="REGISTRY" type="button">Registro</button>
                   <button class="pill-btn" data-filter="MODERN" type="button">Winget / UWP</button>
-                  <button class="pill-btn" data-filter="PROTECTED" type="button">Protegidos</button>
+                  <button class="pill-btn" data-filter="PROTECTED" type="button">Críticos</button>
                 </div>
               </div>
 
               <div class="toolbar-group">
+                <label class="switch-label">
+                  <input id="chk-include-system" class="switch-input" type="checkbox" checked>
+                  <span>Mostrar componentes del sistema</span>
+                </label>
                 <label class="switch-label">
                   <input id="chk-restore-point" class="switch-input" type="checkbox" checked>
                   <span>Crear Punto de Restauración</span>
@@ -216,8 +248,14 @@
             </div>
           </div>
 
-          <div class="glass-card" style="padding: 0; overflow: hidden;">
-            <div class="table-container" style="border: none; max-height: calc(100vh - 240px);">
+          <div id="apps-grouped-container" class="category-accordion-list">
+            <div class="glass-card">
+              <div class="empty-state">Presiona "Escanear Programas" para listar y categorizar el software instalado.</div>
+            </div>
+          </div>
+
+          <div id="apps-flat-container" class="glass-card hidden" style="padding: 0; overflow: hidden;">
+            <div class="table-container" style="border: none; max-height: calc(100vh - 260px);">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -252,6 +290,8 @@
                 <div class="segmented-tabs" id="storage-tabs">
                   <button class="pill-btn active" data-tab="heavy" type="button">Archivos Pesados</button>
                   <button class="pill-btn" data-tab="duplicates" type="button">Cazador de Duplicados</button>
+                  <button class="pill-btn" data-tab="deep-caches" type="button">Cachés Profundas</button>
+                  <button class="pill-btn" data-tab="stale-dev" type="button">Entornos Inactivos</button>
                 </div>
 
                 <div id="heavy-threshold-wrap" class="toolbar-group">
@@ -260,6 +300,15 @@
                     <option value="100">Mayor a 100 MB</option>
                     <option value="500" selected>Mayor a 500 MB</option>
                     <option value="1024">Mayor a 1 GB</option>
+                  </select>
+                </div>
+
+                <div id="stale-days-wrap" class="toolbar-group hidden">
+                  <label for="select-stale-days" class="kpi-sub">Inactividad:</label>
+                  <select id="select-stale-days" class="select">
+                    <option value="30">30+ días</option>
+                    <option value="60" selected>60+ días</option>
+                    <option value="90">90+ días</option>
                   </select>
                 </div>
 
@@ -322,8 +371,82 @@
               </div>
               <button id="btn-select-dup-copies" class="btn" type="button" disabled>Seleccionar copias redundantes</button>
             </div>
-            <div id="duplicates-list" class="dup-group-list" style="max-height: calc(100vh - 320px); overflow-y: auto;">
+            <div id="duplicates-list" class="dup-group-list">
               <div class="empty-state">Ejecuta el escaneo para detectar archivos idénticos por tamaño y hash BLAKE2b.</div>
+            </div>
+          </div>
+
+          <!-- Deep Caches & WinSxS Tab -->
+          <div id="tab-panel-deep-caches" class="hidden">
+            <div class="glass-card" style="padding: 0; overflow: hidden; margin-bottom: 16px;">
+              <div class="card-header" style="padding: 16px 20px 8px; margin-bottom: 0;">
+                <div class="card-title">
+                  <span>Cachés Profundas del Sistema y Desarrollo</span>
+                </div>
+                <button id="btn-clean-deep-caches" class="btn btn-gold" type="button" disabled>
+                  Limpiar Seleccionadas (Papelera)
+                </button>
+              </div>
+              <div class="table-container" style="border: none; max-height: calc(100vh - 360px);">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 40px;"></th>
+                      <th>Categoría</th>
+                      <th>Rutas</th>
+                      <th>Archivos</th>
+                      <th>Peso</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deep-caches-table-body">
+                    <tr>
+                      <td colspan="5">
+                        <div class="empty-state">Presiona "Iniciar Escaneo" para calcular el peso de cachés profundas.</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header" style="margin-bottom: 8px;">
+                <div class="card-title">
+                  <span>Optimización Nativa WinSxS (DISM)</span>
+                </div>
+                <button id="btn-run-dism" class="btn btn-cyan" type="button">Optimizar WinSxS (DISM)</button>
+              </div>
+              <p class="kpi-sub" style="margin-bottom: 10px;">
+                Ejecuta <code>dism.exe /Online /Cleanup-Image /StartComponentCleanup</code> en segundo plano para purgar copias obsoletas de actualizaciones de Windows.
+              </p>
+              <div class="progress-track">
+                <div id="dism-progress-fill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div id="dism-status-text" class="kpi-sub" style="margin-top: 8px;">Listo para ejecutar.</div>
+            </div>
+          </div>
+
+          <!-- Stale Dev Environments Tab -->
+          <div id="tab-panel-stale-dev" class="glass-card hidden" style="padding: 0; overflow: hidden;">
+            <div class="table-container" style="border: none; max-height: calc(100vh - 250px);">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 40px;"></th>
+                    <th>Proyecto / Entorno</th>
+                    <th>Ruta del Proyecto</th>
+                    <th>Inactividad</th>
+                    <th>Tamaño</th>
+                  </tr>
+                </thead>
+                <tbody id="stale-dev-table-body">
+                  <tr>
+                    <td colspan="5">
+                      <div class="empty-state">Presiona "Iniciar Escaneo" para buscar carpetas node_modules, .venv o venv inactivas.</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -336,8 +459,12 @@
                 <select id="audit-action-filter" class="select">
                   <option value="">Todas las acciones</option>
                   <option value="UNINSTALL">Desinstalaciones</option>
+                  <option value="FORCE_PURGE">Purga Forzada</option>
                   <option value="RESIDUE_CLEANUP">Limpieza de Residuos</option>
                   <option value="STORAGE_DELETE">Borrado de Archivos</option>
+                  <option value="DEEP_CACHE_CLEAN">Cachés Profundas</option>
+                  <option value="DISM_CLEANUP">Optimización WinSxS</option>
+                  <option value="EMPTY_RECYCLE_BIN">Vaciar Papelera</option>
                   <option value="RESTORE_POINT">Puntos de Restauración</option>
                   <option value="SAFETY_BLOCK">Bloqueos de Seguridad</option>
                 </select>
