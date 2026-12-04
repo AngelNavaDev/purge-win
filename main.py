@@ -10,6 +10,8 @@ import ctypes
 import logging
 import os
 import sys
+import threading
+import time
 from pathlib import Path
 
 from core.api_bridge import PurgeAPI
@@ -21,8 +23,50 @@ logging.basicConfig(
 )
 logger = logging.getLogger("purge.main")
 
-_APP_ROOT = Path(__file__).resolve().parent
+_APP_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 _UI_ENTRY = _APP_ROOT / "ui" / "index.html"
+_ICON_PATH = _APP_ROOT / "assets" / "purge.ico"
+_APP_USER_MODEL_ID = "LegacyTechSolutions.Purge.v1.1"
+_WINDOW_TITLE = "Purge — System & Storage Manager"
+
+
+def apply_win32_icon(window_title: str, ico_path: str) -> None:
+    """Apply big (32x32) and small (16x16) Win32 icons to the WebView2 window."""
+    if os.name != "nt" or not ico_path or not os.path.isfile(ico_path):
+        return
+
+    user32 = ctypes.windll.user32
+    hwnd = 0
+    deadline = time.monotonic() + 3.0
+    while time.monotonic() < deadline:
+        hwnd = user32.FindWindowW(None, window_title)
+        if hwnd:
+            break
+        time.sleep(0.05)
+
+    if not hwnd:
+        logger.debug("apply_win32_icon: window '%s' not found within 3s.", window_title)
+        return
+
+    image_icon = 1
+    lr_loadfromfile = 0x00000010
+    wm_seticon = 0x0080
+    icon_big = 1
+    icon_small = 0
+    gclp_hicon = -14
+    gclp_hiconsm = -34
+
+    hicon_big = user32.LoadImageW(None, ico_path, image_icon, 32, 32, lr_loadfromfile)
+    hicon_small = user32.LoadImageW(None, ico_path, image_icon, 16, 16, lr_loadfromfile)
+
+    if hicon_big:
+        user32.SendMessageW(hwnd, wm_seticon, icon_big, hicon_big)
+        set_class_ptr = getattr(user32, "SetClassLongPtrW", user32.SetClassLongW)
+        set_class_ptr(hwnd, gclp_hicon, hicon_big)
+    if hicon_small:
+        user32.SendMessageW(hwnd, wm_seticon, icon_small, hicon_small)
+        set_class_ptr = getattr(user32, "SetClassLongPtrW", user32.SetClassLongW)
+        set_class_ptr(hwnd, gclp_hiconsm, hicon_small)
 
 
 def _ensure_uac_elevation() -> None:
@@ -55,14 +99,23 @@ def main() -> None:
     """Bootstrap PurgeAPI and launch the pywebview desktop window."""
     _ensure_uac_elevation()
 
+    if os.name == "nt":
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                _APP_USER_MODEL_ID
+            )
+        except (AttributeError, OSError) as exc:
+            logger.debug("Could not set AppUserModelID: %s", exc)
+
     if not _UI_ENTRY.is_file():
         raise FileNotFoundError(f"UI entry file not found: {_UI_ENTRY}")
 
     import webview
 
+    icon_str = str(_ICON_PATH) if _ICON_PATH.is_file() else None
     api = PurgeAPI()
     window = webview.create_window(
-        title="Purge — System & Storage Manager",
+        title=_WINDOW_TITLE,
         url=_UI_ENTRY.as_uri(),
         js_api=api,
         width=1200,
@@ -70,8 +123,14 @@ def main() -> None:
         min_size=(960, 640),
         background_color="#0B0D12",
     )
+    if os.name == "nt" and icon_str:
+        window.events.shown += lambda: threading.Thread(
+            target=apply_win32_icon,
+            args=(_WINDOW_TITLE, icon_str),
+            daemon=True,
+        ).start()
     api.attach_window(window)
-    webview.start(debug=False)
+    webview.start(debug=False, icon=icon_str)
 
 
 if __name__ == "__main__":
